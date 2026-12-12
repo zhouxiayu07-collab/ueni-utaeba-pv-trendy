@@ -29,7 +29,7 @@
 ## 快速开始
 
 1. 克隆整个仓库（**不要只下 `.aep`**）。
-2. 从本仓库 **Releases** 页下载两个 zip，解压到仓库根目录（见下）。
+2. 从 [**Releases · v1.0.0**](https://github.com/zhouxiayu07-collab/ueni-utaeba-pv-trendy/releases/tag/v1.0.0) 下载两个 zip，解压到仓库根目录（见下）。
 3. 双击 `.aep`。
 
 **素材路径**：AE 存的是绝对路径，但打开时会在工程目录附近按文件名搜索。只要 `footage/`
@@ -67,8 +67,8 @@ AE 按“序列”引用 PNG，帧数少一帧时长就变，所以这两组必�
 
 | Release 附件 | 大小 | 对应目录（解压后即为仓库相对路径） |
 |---|---|---|
-| `plan1_cloudbreak_rgba.zip` | 1905 MB | `footage/blender_bridge_renders/plan1_cloudbreak_rgba/`（690 帧） |
-| `interlude_231_ext_rgba.zip` | 1269 MB | `footage/blender_bridge_renders/interlude_231_ext_rgba/`（675 帧） |
+| [`plan1_cloudbreak_rgba.zip`](https://github.com/zhouxiayu07-collab/ueni-utaeba-pv-trendy/releases/download/v1.0.0/plan1_cloudbreak_rgba.zip) | 1905 MB | `footage/blender_bridge_renders/plan1_cloudbreak_rgba/`（690 帧） |
+| [`interlude_231_ext_rgba.zip`](https://github.com/zhouxiayu07-collab/ueni-utaeba-pv-trendy/releases/download/v1.0.0/interlude_231_ext_rgba.zip) | 1269 MB | `footage/blender_bridge_renders/interlude_231_ext_rgba/`（675 帧） |
 
 **没解压前**：只有这 2 个序列会显示丢失，其余 204 个文件型素材正常。两者都在 GitHub 单个附件 2 GB 上限内。
 
