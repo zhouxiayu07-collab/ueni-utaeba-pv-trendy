@@ -1,4 +1,4 @@
-﻿# 雨にうたえば_TrendyPV_Full —— 可分享精简版
+# 雨にうたえば_TrendyPV_Full —— 可分享精简版
 
 从主工程 `pv-ae-v2/雨にうたえば_TrendyPV_Full.aep` **复制**出来的分享版本：
 
@@ -7,11 +7,38 @@
 - 删掉了大量**关闭显示（眼睛）的图层**与**未被引用的素材**，工程从 **78.9 MB → 65.9 MB**。
 
 > ⚠️ **版权处理**：工程内的歌词文本已全部替换为 `LYRIC nnn` 占位符，图层名 / 标记 / 注释里的歌词同样处理，音轨替换为等长静音文件。
-> 仓库内不包含歌曲音频与歌词，详见 [NOTICE.md](NOTICE.md)。
+> 仓库内不包含歌曲音频与歌词，与权利人无隶属关系，也未获得其授权 —— 本仓库为非商业技术演示，详见 [NOTICE.md](NOTICE.md)。
 
 ---
 
+**English TL;DR** — A shareable, self-contained copy of a Japanese lyric-PV
+project built in After Effects (203 comps / 3,519 layers / 532 text layers,
+1920×1080, 284.5 s). It demonstrates an AI-art + Blender + AE pipeline and a
+verification method that proves the trimmed copy renders pixel-identically
+(113/114 frames identical). Music and lyrics are **not** included — audio is a
+silent placeholder of equal length, lyric text is replaced with `LYRIC nnn`
+tokens. Non-commercial technical demo, not affiliated with or licensed by the
+rights holders. Code is MIT; project artwork is CC BY-NC-SA 4.0. See
+[NOTICE.md](NOTICE.md).
+
+---
+
+## 目录
+
+- [1. 目录结构](#1-目录结构)
+- [2. 打开方式](#2-打开方式)
+- [3. 需要安装的字体（16 个）](#3-需要安装的字体16-个)
+- [4. 这个版本删了什么](#4-这个版本删了什么)
+- [5. 只是搬运，没有重新编码](#5-只是搬运没有重新编码)
+- [6. 怎么验证的（可复现）](#6-怎么验证的可复现)
+- [7. 仓库怎么发](#7-仓库怎么发)
+- [8. 版权提示](#8-版权提示)
+- [9. 已知事项](#9-已知事项)
+- [10. 文档](#10-文档)
+- [11. 许可证](#11-许可证)
+
 ## 1. 目录结构
+
 
 ```
 github_share/
@@ -32,6 +59,7 @@ github_share/
 
 ## 2. 打开方式
 
+
 1. 把整个 `github_share/` 目录下载/克隆到本地（不要只下 `.aep`）。
 2. 双击 `project/雨にうたえば_TrendyPV_Full_share.aep`（AE 2024 及以上）。
 
@@ -48,6 +76,7 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 ---
 
 ## 3. 需要安装的字体（16 个）
+
 
 字幕与标题共 **532 个文本图层**，缺字体会回退成默认字体、排版会跑偏：
 
@@ -71,6 +100,7 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 
 ## 4. 这个版本删了什么
 
+
 | 项目 | 数量 |
 |---|---|
 | 删除的隐藏图层 | **330** |
@@ -93,6 +123,7 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 
 ### 两个被整体跳过的合成
 
+
 - `SEC_12_Outro`（片尾，22 个候选层）
 - `COMP_MG_LineSpace_DropletStage`（水滴舞台，1 个候选层）
 
@@ -106,6 +137,7 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 ---
 
 ## 5. 只是搬运，没有重新编码
+
 
 `footage/` 是**逐字节复制**，所有 PNG / MP4 / WAV 的原始数据与主工程引用的完全一致，
 没有转码、没有压缩、没有改色深。
@@ -131,6 +163,7 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 
 ## 6. 怎么验证的（可复现）
 
+
 不是“看起来一样”，是**逐像素比对**：
 
 1. 以原工程为基准，在整条时间线上**每 2.5 秒渲染一帧**（半分辨率 TIFF，共 114 帧）。
@@ -147,10 +180,12 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 
 ## 7. 仓库怎么发
 
+
 3.69 GB 超过 GitHub 的限制（单文件 100 MB、免费 LFS 仅 1 GB 存储 + 1 GB/月流量，
 一次 clone 就会耗尽流量），所以拆成两部分：
 
 ### 7.1 仓库里放什么（约 666 MB）
+
 
 - `project/*.aep`（65.9 MB）
 - `footage/` 其余全部素材（457 个文件，600 MB），最大单文件 76.7 MB
@@ -159,6 +194,7 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 **不使用 Git LFS**（`.gitattributes` 里已说明），普通 `git` 即可，clone 无流量限制。
 
 ### 7.2 Release 附件（两组大序列，3174 MB）
+
 
 已在 `_release/` 生成（**不进仓库**，`_release/` 已加入 `.gitignore`）：
 
@@ -175,12 +211,16 @@ AE 也会自动接回（实测：把原素材目录改名后打开副本，206 �
 
 ### 7.3 上传步骤
 
+
 ```bash
 cd D:\ae\github_share
 git remote add origin <你的仓库地址>
 git push -u origin main
+
 # 然后在 GitHub 网页端 Releases -> Draft a new release
+
 # 上传 _release/ 里的两个 zip
+
 ```
 
 > 本地已经 `git init` 并完成首次提交；`git config user.*` 用的是占位身份，
@@ -190,15 +230,25 @@ git push -u origin main
 
 ## 8. 版权提示
 
-`footage/` 内包含动画截图、AI 生成片段和音乐（`song.wav`）。
-**公开到 GitHub 前请自行确认素材授权**；若仅为团队内部传阅，建议用私有仓库。
+原曲《雨にうたえば》的**音乐与歌词著作权归原作者及权利方所有**，本仓库与权利人无隶属关系，
+也未获得其授权。仓库以**非商业技术演示**为目的公开：音轨是等长静音占位，歌词全部替换为
+`LYRIC nnn`，因此仓库内不存在可还原的音频或歌词。
+
+画面素材按来源分三类，逐件见 [NOTICE.md](NOTICE.md) §2：本项目自制（原画、线稿、Blender 渲染、
+`tools/`、`docs/`）、ComfyUI 生成、以及工程自身的合成产物。**字体与第三方插件不在仓库内**，
+需自行安装并遵守其许可；再分发本工程时请自行核对这几类授权。
+
+工程代码以 MIT 授权，美术部分以 CC BY-NC-SA 4.0 授权（见 [LICENSE](LICENSE)、
+[LICENSE-ARTWORK](LICENSE-ARTWORK)）——后者禁止商业使用，并要求署名、以同样方式共享。
 
 ---
 
 ## 9. 已知事项
 
+
 - `_work/` 是构建与验证的中间产物（含原始工程副本、各阶段快照、逐帧比对用的 TIFF），
   已在 `.gitignore` 中排除，**不随仓库发布**。
+
 - 原工程目录 `pv-ae-v2/` 与全部原始素材均未被修改（只读取过）。
 - 提交前清理了工程里继承自主工程的一条**渲染队列记录**（原输出路径指向本机桌面），
   并重新核验：`206` 条素材引用全部指向仓库内 `footage/`，缺失 `0`，工程内不含任何个人绝对路径。
@@ -207,6 +257,7 @@ git push -u origin main
 - **歌曲音频与歌词均不在仓库内**：音轨为 `footage/assets/audio/silence_296s.wav`
   （与原件等长的静音占位，296.87 秒）；532 个文本层、633 个图层名、119 条标记、
   48 条图层注释、6 个合成名里的歌词全部替换为 `LYRIC nnn`，字体与排版动画完整保留。
+
 - **补白区残留已清理**：文件补白区有 95 处旧字符串残留，已等长覆写为 `Ｘ`，
   用 `strings` 扫描也读不到歌词。结构核验：203 合成 / 3519 图层 / 532 文本层，0 处误伤。
 
@@ -214,12 +265,24 @@ git push -u origin main
 
 ## 10. 文档
 
+
 仓库同时带上这个项目的过程记录，方便接手的人理解"为什么长成这样"：
 
 | 文件 | 内容 |
 |---|---|
-| `docs/PV_ITERATION_FULL_20261212.md` | 17 天完整迭代过程：时间线、阶段拆解、七条版本编号线、返工热点、技术坑、工程健康变化、素材与快照附录 |
-| `docs/AGY_AE_对话原文_20261212.md` | 本工作区 8 个会话 / 634 条需求原话（按会话归档，带 step 号；已脱敏、已去掉情绪化反问） |
-| `docs/分享版精简_实施复盘_20261212.md` | 本次分享包是怎么造的：克隆策略、隐藏层清理规则、114 帧逐像素比对、发布拆分 |
+| [`docs/README.md`](docs/README.md) | 三份文档的导读：先读哪份、按什么顺序读 |
+| `docs/iteration-history.md` | 17 天完整迭代过程：时间线、阶段拆解、七条版本编号线、返工热点、技术坑、工程健康变化、素材与快照附录 |
+| `docs/user-quotes.md` | 本工作区 8 个会话 / 634 条需求原话（按会话归档，带 step 号；已脱敏、已去掉情绪化反问） |
+| `docs/share-retrospective.md` | 本次分享包是怎么造的：克隆策略、隐藏层清理规则、114 帧逐像素比对、发布拆分 |
 
 > 文档中的系统路径统一写作 `%USERPROFILE%`，外链已去掉追踪参数。
+
+## 11. 许可证
+
+| 部分 | 许可 | 文件 |
+|---|---|---|
+| `tools/` 下的脚本 | MIT | [LICENSE](LICENSE) |
+| `.aep` 工程、自制渲染与合成图、文档 | CC BY-NC-SA 4.0 | [LICENSE-ARTWORK](LICENSE-ARTWORK) |
+| 第三方素材 | 见声明 | [NOTICE.md](NOTICE.md) |
+
+简言之：**代码随便用，画面署名且不可商用**。原曲与本仓库无关，也未包含在内。

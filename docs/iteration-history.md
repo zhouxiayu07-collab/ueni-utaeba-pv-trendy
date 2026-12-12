@@ -1,5 +1,6 @@
 # 雨にうたえば_TrendyPV_Full —— 项目总体迭代过程
 
+
 > **文档范围**：从 2026-11-26 第一版工程到 2026-12-12 分享版，17 天（含 14 个有构建记录的工作日）的完整建造史。
 > **本文不是回忆**，是从工程的三个"物理账本"反推出来的：
 >
@@ -14,7 +15,24 @@
 
 ---
 
+## 目录
+
+- [1. 十七天一览](#1-十七天一览)
+- [1.5 你的要求 → 对应改动（按时间）](#15-你的要求--对应改动按时间)
+- [1.6 远程执行的记录（12-09 → 12-11，工作区里看不到的那部分）](#16-远程执行的记录12-09--12-11工作区里看不到的那部分)
+- [1.7 与 Blender / ComfyUI 的协作过程](#17-与-blender--comfyui-的协作过程)
+- [1.8 Antigravity 会话记录（你的原话，共 634 条）](#18-antigravity-会话记录你的原话共-634-条)
+- [2. 八个阶段](#2-八个阶段)
+- [3. 版本账本：七条并行的编号线](#3-版本账本七条并行的编号线)
+- [4. 返工热点：钱花在哪](#4-返工热点钱花在哪)
+- [5. 反复出现的六类技术坑](#5-反复出现的六类技术坑)
+- [6. 流程本身的演化](#6-流程本身的演化)
+- [7. 工程健康的纵向变化](#7-工程健康的纵向变化)
+- [附录 A：素材版本目录（38 个，按时间）](#附录-a素材版本目录38-个按时间)
+- [附录 B：64 个工程快照（节选，完整列表见 `backups\`）](#附录-b64-个工程快照节选完整列表见-backups)
+
 ## 1. 十七天一览
+
 
 | 日期 | 脚本数 | 快照数 | 版本标记 | 这一天干了什么 |
 |---|---|---|---|---|
@@ -49,6 +67,7 @@
 ---
 
 ## 1.5 你的要求 → 对应改动（按时间）
+
 
 > 只收文档里明确写了"用户提出 / 拍板 / 判否"的条目。
 > 时间戳取**这条要求真正落到工程里的那一次落盘**（脚本或备份），不是对话时间；
@@ -90,6 +109,7 @@
 
 ## 1.6 远程执行的记录（12-09 → 12-11，工作区里看不到的那部分）
 
+
 12-09 起，远程通道成了主力：脚本不再写进 `pv-ae-v2\jsx\`，而是由 `mcp-hand` 中继
 （MCP over Cloudflare Worker）写进 `D:\ae\tmp\`，再由本地 daemon 调 AE 跑。
 本地 `jsx\` 当天只剩 6 个脚本（最后一个 `_build_bridge_v21`，18:57），
@@ -108,6 +128,7 @@
 
 ### 三天的工作量（取自 audit 日志，不是估算）
 
+
 | 日期 | 写脚本 | 唯一脚本 | 改已有脚本 | 自动审查：放行 / 推你确认 |
 |---|---|---|---|---|
 | 12-09 | 33 | 30 | 0 | 12 / **18** |
@@ -120,6 +141,7 @@
 另有 **111 次被判为需要人工确认**（覆盖主工程、跑长渲染这类不可逆操作），推到本地控制台等你放行。
 
 ### 这三天修正了原先的四个统计
+
 
 1. **Bridge 是 8 版，不是 5 版**：`v26_bold`、`v27_wel_fusion`、`v28_shadow_strokes` 三版没留下独立落盘目录，
    只存在于 `D:\ae\tmp\` 与快照里；`v32` 的文件名是 `build_bridge_v32_v25typo.jsx`——**v32 是借用 v25 排版收口的**。
@@ -135,8 +157,10 @@
 
 ### 顺带两件事
 
+
 - 12-11 22:26 有 `make_cover_3350_notext.jsx` + `run_render_cover_3350_notext.py`：
   正片之外还渲了一张 **3350 封面（无字版）**，用途没有记录。
+
 - 12-09 至 12-11 的交接文档也是**远程 agent 通过中继写进 `pv-ae-v2\`** 的
   （`HANDOFF_NEXT_SESSION_20261210.md` 写了 3 次、`20261211.md` 写了 1 次），
   说明那份文档本身也在被反复迭代，而不是最后一次性写就。
@@ -144,6 +168,7 @@
 ---
 
 ## 1.7 与 Blender / ComfyUI 的协作过程
+
 
 AE 不产出"真实镜头运动"和"角色的其他角度"，这两件事分别外包给了 Blender 和 ComfyUI，
 再由脚本把结果拉回 AE 合成。两条链的接口都是 **PNG 序列 / 静帧**，不是视频文件。
@@ -154,6 +179,7 @@ AE 不产出"真实镜头运动"和"角色的其他角度"，这两件事分别�
 | ComfyUI | `comfy-mcp`（`comfy-local` 插件）驱动本地 ComfyUI | 167 张静帧 | 按镜号命名，`anima_redo` / `manga` 等构建脚本引用 |
 
 ### Blender：三种用法，从道具到真实场景
+
 
 **① 程序化小道具（11-28，一次性铺开）**
 
@@ -205,6 +231,7 @@ AE 不产出"真实镜头运动"和"角色的其他角度"，这两件事分别�
 
 ### ComfyUI：四代用法，从概念图到转换工具
 
+
 本地两套安装（`D:\Comfy` 10-29、`D:\Comfy-Desktop` 11-02），实际在用的是：
 
 `D:\Comfy-Desktop\ComfyUI-Installs\ANIMA\ComfyUI\`，由 `comfy-local` 插件
@@ -232,6 +259,7 @@ LoRA `Anima\Ask`、`Anima\anima-base-1-light-concepts-v31`；
 
 ### 两条链真正的接口：3D 渲图 → Comfy 转线稿 → AE 当 2D 用
 
+
 12-08 的 `input\` 与 `output\` 能一一对上，这是全项目第一次把两条链串起来：
 
 | 喂进 Comfy 的（Blender 渲染） | Comfy 产出 | 用途 |
@@ -245,6 +273,7 @@ LoRA `Anima\Ask`、`Anima\anima-base-1-light-concepts-v31`；
 Solo 段最终"实拍感 3D 环绕 + 线稿叠层"就是这么来的。
 
 ### 这套协作的代价
+
 
 1. **磁盘**：6.8 GB 序列全在 `pv-ae-v2\out\`，是 12-05 体检出 19 GB 的主要来源。
 2. **候选浪费**：Comfy 167 张里进片的不到一半，`v14_clean_blue_and_solo` 511 个文件、
@@ -263,6 +292,7 @@ Solo 段最终"实拍感 3D 环绕 + 线稿叠层"就是这么来的。
 
 ## 1.8 Antigravity 会话记录（你的原话，共 634 条）
 
+
 Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话库就在本地：
 
 `%USERPROFILE%\.gemini\antigravity\`
@@ -277,12 +307,13 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 （11-13 三个、12-03 一个），再剔 2 个纯环境/排障会话（AE MCP 安装、517 报错），剩 29 个。
 其中 **8 个是你直接对话的**（合计 18,385 步、634 条消息），**21 个是这些会话派生出的子会话**
 （`nesting_depth=1`，共 2,734 步，无用户文本，不计入下表和 §1.8 摘录）。
-每一条原文单独整理成 `AGY_AE_对话原文_20261212.md`；其中 8 条纯施压/催促句已删去，
+每一条原文单独整理成 `user-quotes.md`；其中 8 条纯施压/催促句已删去，
 16 条带「你理解吗」类反问的保留内容、只去掉反问（清单见该文件第三节）。
 下面引的都是去反问后的版本，所以不会再出现「到底有没有理解」这种句子。
 全文已脱敏：系统用户名写作 `%USERPROFILE%`，外链去掉追踪参数，账号与额度信息泛化。其他工作区（ComfyUI 相关 8 个、PS 相关 3 个等）同已排除。
 
 ### 会话清单
+
 
 | 日期 | 步数 | 消息 | 标题 | 归属 |
 |---|---|---|---|---|
@@ -300,6 +331,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 > 内容是各自的 tool 调用与截图，合计 2,734 步 / 约 550 MB 产物，已从本文所有统计中剔除。
 
 ### 决定性原话（逐字，附 step 号）
+
 
 **① Blender + ComfyUI 的起点，是 11-28 的一条指令**
 
@@ -374,6 +406,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 
 ### 从会话里新发现的四件事（修正正文）
 
+
 1. **11-26 的 6 个会话都是子会话，且全部 `KILLED`**（07:10–10:25，2,204 步、0 条消息入库），
    父会话是 `AE Shatter Script and Plugins`——说明那天上午是主会话在连续派生子任务（眩光/抖动帧序列、
    v21 审计拼图），跑到一半被打断，正是 §5① `-noui` 排障的现场。
@@ -384,29 +417,37 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 
 ### 提取方法与局限
 
+
 - 用户原文取自 FTS 索引的 `user_body`，用 `user_step_byte_offsets` 逐条切分；
-   649 条全部整理成 `AGY_AE_对话原文_20261212.md`（含 step 号，可回原库核对）。
+   649 条全部整理成 `user-quotes.md`（含 step 号，可回原库核对）。
+
 - **逐条时间戳无法恢复**：库内只保留了最后一次请求的 `current local time`，其余只有会话级时间窗
   （`last_modified_time` / `last_user_input_time`）。因此上表按会话日期归档，不冒充分钟级精度。
+
 - 6 个被 kill 的会话没有文本入库；超长消息在索引里可能被截断。
 
 ---
 
 ## 2. 八个阶段
 
+
 ### P1｜11-26：从 Remotion 原型落到 AE（v2 → v4）
+
 
 - **起点（有证据）**：工作区有独立的 `pv-remotion\` 分区（`remotion.config.ts` / `package.json` / `tsconfig.json`），
   `分享整理\2026-11-26\README.md` 也是 Remotion 模板说明；分镜与美术方向文档写明的执行器是 `build_pv_v2.jsx`。
   → 进 AE 之前有一版代码（Remotion）原型，11-26 才整体落到 AE。
+
 - **动作**：`build_pv_v2`（17:58）→ `build_pv_full`（19:29）→ `upgrade_user_style`（次日 00:24）。
 - **产物**：23.1 MB 的 `UserSaved_2348.aep`；`DRAFT_STORYBOARD.md` 的 25 镜五幕结构成形；
   `ART_DIRECTION.md v2.1` 定义了节拍网格、角色×字幕交互、字效物理；`QA_REPORT.md` 给出
   **v2.0 83.9%→93.9%、v2.1 91.5%→96.4%** 的评分卡。
+
 - **意义**：这一版确立了后面一直沿用的骨架——`PV_Master_Full` 主合成 + `SHOT_F0xx` 分镜 + `SEC_xx` 段落，
   `Layer #1` 永久留给 `COMP_ZH_Subtitles_Master`。
 
 ### P2｜11-27：单镜突破（v4 导演版）
+
 
 - `update_f004_only` / `update_f020_only`：第一次按镜号单独返工（不是全片重跑）。
 - `build_glass_shatter_ps`：玻璃碎裂（PS 分层素材）。
@@ -416,6 +457,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 
 ### P3｜11-28：一天十次版本推进（v5 → v12）
 
+
 一天之内（7 个 `upgrade_pv_*` + v9a/v9b + v12）：`v5_aesthetic_master` → `v6_director_master` → `v7_shape_transitions` →
 `v8_coupled_transitions` → `v8_daichi_transitions` → `v9a purge_deleted_assets` →
 `v9b intro_transitions` → `v10_daichi_ktype` → `v11_master_unique` → `v12_local_review`。
@@ -423,14 +465,17 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 - **转场从"贴效果"升级为"场景耦合"**：v7 是形状层转场，v8 起改成前后镜共用同一运动曲线。
 - **大地（Daichi）标题字效**：`probe_daichi_aep` → `build_daichi_title_stroke_demo` → `v10_daichi_ktype`，
   即后来全片标题的笔触/曲线体系。
+
 - **v11 的关键词是 `master_unique`**：开始治理重复素材与重复合成。
 - **v12 引入"局部复审工程"**：`V12_LocalShots_Review.aep` 只有 1.3–2.6 MB，专门用来快速看几个镜头，
   不必打开 30 MB 的主工程——这个做法一直用到最后。
 
 ### P4｜11-29 – 11-30：Blender 桥接与 231 幕（v13 → v16）
 
+
 - 11-29：`patch_v13_f050_daichi_ktype_physics`（大字物理曲线）、`build_demo_3d_linespace_native`（纯 AE 3D 线空间 demo）、
   `upgrade_pv_v13_full_master`、`patch_v14_sync_mg_morph_foot_lock`。
+
 - 11-30（**全项目最忙的一天，45 个脚本**）：
   - `v15_master_whipspin`：甩镜；
   - `v16_curated_transitions`：转场从"能用"变"精选"；
@@ -440,20 +485,25 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
     这是本项目管理复杂段落的标准手法；
   - `patch_main_pv_remove_f049_and_fix_zh`、`fix_f041_f060_bg_zorder`、`patch_interlude1_overcast_migration`、
     `patch_interlude2_plan1_cloudbreak`、`patch_global_transitions_and_blank_i2`。
+
 - **代价**：这一天快照 6 次、体积从 30.1 → 36.4 MB（+6.3 MB 素材与层）。
 
 ### P5｜12-01 – 12-02：大升级 v2 与"一镜到底"（v9 → v16）
 
+
 - 12-01：尾声 `plan1` 高云、`landmark_ink_morphs`（地标水墨形变）、`linespace_droplet_ripple_tr`、
   三次全局审计、以及 `export_char_handoff_ref` + `make_handoff_ref_centered`（**导出角色移交参考工程**）。
+
 - 12-02（31 脚本、体积 38 → 49.4 MB）：三幕整体重构（`upgrade_act1_sec01_04`、`act2_sec05_07`、`act3_sec08_12`）、
   15 镜 anima 重绘、`rebuild_f041_f054_pure_mg`、`build_chorus1_highangle_precomp`、
   `build_frozen_rain_pullback`、`build_f024_leap_precomp`；
   **一镜到底连做 8 版**：`build_f023_f024_onetake` → `true_onetake_v9 → v11 → v13 → v14 → v15 → v16` → `integrate_v16_subs_and_solo`。
+
 - **关键判断**：从这一阶段起，改动单位从"整片版本"变成"段落/镜头 + 一次性整合"，
   于是出现 `_tmp_Master_*.aep 日志` 这类"临时主工程"——先在副本里合成，再原子覆盖主工程。
 
 ### P6｜12-03 – 12-05：分镜级重构与漫画终章（v27 → v40）+ 治理建立
+
 
 - 12-03（30 脚本、7 快照）：`upgrade_sec11_and_global_transitions`、`build_chain_a_3d_onetake`（3D 一镜到底）、
   `build_tr2_foam_standalone` + `merge_tr2_foam_to_master`、`apply_f021_lipsync_to_master`、
@@ -461,39 +511,50 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
   `build_f035_f038_postbox_pullback`、`merge_f035_f038_and_f039_pupil_dive`、
   `upgrade_f038_to_f039_whipzoom` → `blink_light_bridge`、`fix_f041_f043_seam_and_sub`。
   这一天是**"每镜一 Standalone 工程 + 合回"**的密集期。
+
 - 12-04：`build_f043_night_to_dawn_and_shard_chase`、`build_chain_c_bridge_v2/v3`、
   `upgrade_f021_f022_wave_melody`、`build_ae_native_halftone_demo`、
   `build_final_chorus_manga_3act` → `fc_manga_8phase_partial_popout` → `v2_anima_suite`。
+
 - 12-05：**漫画终章连做 5 版**——`v27_dynamic_polygons` → `v28_dramatic_popout` → `v29_ma_3drain`
   → `v30_master` → **`v40_mixedmedia`**（最终形态）。同日：
   - 建立 `AGENTS.md`（多 agent 分区/锁/断链红线）+ `guard.py`；
   - `PROJECT_REVIEW_20261205.md`：只读解析 `.aep` 二进制体检（187 合成 / 3212 层 / 520 空名层 / 13 组同名合成 / 3 条历史断链）；
   - `cleanup_report_20261205.md`：磁盘 28 GB 体检（未用素材 994 MB、`out/` 19 GB、78 个 `.aep`）。
+
 - **转折**：从"只做画面"进入"画面 + 工程卫生"双线。
 
 ### P7｜12-06 – 12-08：批次优化与 Solo 被否
 
+
 - 12-06：`_probe_bugs_batch1` → `_diag_batch1_frames` → `_fix_batch1_residuals`
   （清 4 处 Particular 残留、重做 66s 天蓝水雾转场、修 132.67s 城市碎裂露白）；
   `_build_batch2_0_43s`：F001/F009/F011 全部重做（POV 雨夜、跌倒俯冲、阴雨天空）。
+
 - 12-07：`_build_act2_r5_rig_and_diary`（89 帧 Blender C² 曲线日记本）、`_build_batch2_f027_f028`（云破）、
   `_build_f033_f034_3d_onetake`（3D 摄取心脏）。
+
 - 12-08：`_build_solo_part1_part2` → `_build_solo_v3_and_bridge_start` → `_apply_clean_blue_only`（清脏调色正式合入）
   → **`_build_solo_bridge_v15_tokyo` → `v16_cinema` → `v17_cinema` → `v18_final`（四版）**。
+
 - **用户判定**（写进 12-08 交接）：对着成熟商业 PV（《群青》《秒針を噛む》等）审看后，
   判定 V3 预览**未达目标、全部放弃**，并列出四条短板：代码拼方块废墟、抠线白场、幻灯片式拼接、碎片单薄。
+
 - **意义**：这是全项目唯一一次"明确判否并全部回退"，也直接导致后面 Solo 改用实拍（Tokyo 素材 1404 个文件）
   与 Blender 环绕轨道的组合。
 
 ### P8｜12-09 – 12-11：尾声与 Bridge 的马拉松
 
+
 - 12-09：`_dump_main_structure` → `_split_solo_bridge_v20`（把 SOLO/BRIDGE 拆成独立合成，为并行改创造条件）
   → `_build_bridge_v21` → 排版修整 → **尾声胶片条 v1**（22:09）。
+
 - 12-10（**16 + 10 = 26 个版本**，93 次远程写入、60 次人工放行）：
   - `filmribbon v1 → v16`（22:09 → 次日 13:10，跨 15 小时）：35mm 双曲线胶片条转场，
     逐版解决"胶片不可见（负 `startTime` 截断 `outPoint`）→ 运动方向与动态模糊 → 轨道 X 型交叉 → 转场突兀放大"；
   - `outro_rebuild v1 → v10`（13:53 → 18:07）：尾声后段 F064–F069 整体重建；
   - `postbox_heart v1/v2`（心脏开窗露邮筒）、`solo_v21`、`v22_solo_p3r`、`v23_all_fixes`、`v24_all_fixes`。
+
 - 12-11（**单日 18 个版本**：Bridge 8 版 + 收口 10 版；49 次远程写入、33 次人工放行）：
   - `bridge v25 → v29 → v30 → v31 → v32_final`（11:13 → 14:27）：Bridge 开头巨型「雨」字开窗 + 竖排「虹がかかるまでの」；
   - `sub_opt v2_uw → v3_tr_diary → v4_smooth → v5_clean → v6_artstyle`（17:38 → 18:56）：字幕批量优化 5 版；
@@ -502,13 +563,16 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 
 ### P9｜12-12：分享版
 
+
 - 以副本为基础：克隆被引用素材（1822 文件 / 3.69 GB）→ 重链接 206 个素材条目 →
   删 330 个隐藏层 + 清 1530 个未引用素材 → 114 点逐像素比对（0 真实差异）→ **65.9 MB**（69,108,592 B）。
-- 详见 `分享版精简_实施复盘_20261212.md`。
+
+- 详见 `share-retrospective.md`。
 
 ---
 
 ## 3. 版本账本：七条并行的编号线
+
 
 工程里同时存在七套版本号，各自独立演进，**没有单一主线版本号**：
 
@@ -523,6 +587,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 | 收口线 | `v1 → v10` | 12-11 | `v1` 字幕审计与优化，`v2–v6` 水下/转场/平滑/干净/艺术字，`v7–v10` 全局收口（含 F011、F057、尾声屋顶） |
 
 **为什么这是问题**：
+
 - `v16` 同时指"11-30 的精选转场版"和"12-02 的合并前版本"；
 - `v20` 同时指"Solo/Bridge 拆分"和"Bridge 首版"；
 - 备份名 `pre_bridge_v32_20261211.aep` 的时间（11:03）早于 `_tmp_bridge_v32_final` 的落盘（14:27）；
@@ -533,6 +598,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 ---
 
 ## 4. 返工热点：钱花在哪
+
 
 | 段落 | 版本数 | 时间跨度 | 结果 |
 |---|---|---|---|
@@ -553,31 +619,38 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 
 ## 5. 反复出现的六类技术坑
 
+
 ### ① `-noui` 无头 AE 与中文路径（代价最大）
+
 - **现象**：`AfterFX.exe -m -noui -r` 打开工程后遍历即静默退出；日志为空；`catch` 里写日志也失败。
 - **真因**：无头模式 + 中文路径 `.aep` 的组合不可靠，AE 无法正常初始化与保存。
 - **已写进铁律**（12-07/12-08 交接）：*「AE `-noui` 严禁直接保存覆盖中文路径 `.aep`，必须先存 ASCII 临时路径再原子覆盖」*。
 - **仍然复发**：12-12 的分享任务又踩了一次（需求文档第 4 节），最后用 `-m -r`（带 UI）解决。
 
 ### ② 负 `startTime` 截断 `outPoint`（胶片不可见）
+
 - 12-10 filmribbon v12→v13：`layers.add(rib)` 传入负 `startTime` 导致图层出点被提前截断，胶片整条不显示。
 - 解法：`add` 后显式重置 `inPoint`/`outPoint`。
 
 ### ③ 第三方粒子（Trapcode Particular）的三重陷阱
+
 1. **残留**：早期版本禁用了层但没删粒子效果，`[UPG_PART_*]` 在 4 处（F001/F009/F033/F034）继续渲染 → 12-06 batch1 统一禁用；
 2. **图层索引**：`Floor Layer` / `Obscuration Layer` 指向别的图层，删那个图层粒子画面就变（12-12 的 t=45s 差异即此）；
 3. **渲染不确定**：GPU 粒子逐帧不完全可复现，同工程渲两遍 30/114 帧存在 ≤7 的差异 → 任何逐像素 QC 必须做对照组。
 
 ### ④ 渲染模板与品质的暗坑
+
 - 中文版 AE 的输出模板里没有 "PNG Sequence"，只有 `带有 Alpha 的 TIFF 序列 `（带尾随空格）；
 - **"最佳设置"会覆盖 `comp.resolutionFactor`**，所以半分辨率 QC 必须显式套"当前设置"；
 - `制作记录` 里记着另一条：点阵层必须保持"草图"品质，一旦被切成"最佳"就糊——说明**渲染设置被模板悄悄改掉**是这个环境的常态。
 
 ### ⑤ 2D 立绘跟随 360° 旋转相机 = 纸片感
+
 - 12-08 复盘第 1 条：把立绘 `TRACK_TO` 死锁到旋转相机上，像"纸片人跟着镜头自转"。
 - 解法：要么用真实扫描级 3D 资产，要么改用实拍/Blender 环绕（Solo 段最终的路线）。
 
 ### ⑥ 命名与结构的长期债
+
 - 520 个空名层（16.2%，12-05 数据）；
 - 13 组同名合成（`SEC_08_Chorus2`、`SHOT_F041` 等各 2 份），ES3 按名字取会取错；
 - 绝对路径 100%，工程不可整体迁移（本次已用克隆 + 重链接解决分享侧，主工程仍是绝对路径）。
@@ -585,6 +658,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 ---
 
 ## 6. 流程本身的演化
+
 
 | 时期 | 流程 | 触发原因 |
 |---|---|---|
@@ -604,6 +678,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 ---
 
 ## 7. 工程健康的纵向变化
+
 
 | 时间点 | 体积 | 合成 | 图层 | 表达式 | 素材项 | 断链 |
 |---|---|---|---|---|---|---|
@@ -625,6 +700,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 
 ## 附录 A：素材版本目录（38 个，按时间）
 
+
 | 日期 | 目录 | 文件数 | 用途 |
 |---|---|---|---|
 | 11-26 | `assets\`（audio / chars / lineart / scenes） | 1 / 8 / 18 / 19 | 首版基础素材 |
@@ -643,6 +719,7 @@ Antigravity（Google 的 agent IDE）也在这个工作区里干过活，会话�
 | 12-11 | `chain_a_3d`(更新) / `ornaments` / `v12_batch2` / `v15_tokyo_3d` / `v22_film_frames` | 61 / 61 / 6 / **1404** / 32 | Tokyo 实拍、胶片帧 |
 
 ## 附录 B：64 个工程快照（节选，完整列表见 `backups\`）
+
 
 ```
 11-26 23:48   23.1 MB  UserSaved_2348                     ← 首版
