@@ -26,7 +26,7 @@
 | `footage/blender_bridge_renders/` | 本项目自制 | 自建 `.blend` 场景渲染的 PNG 序列（未含 `.blend` 源文件） |
 | `footage/assets/anima_redo`、`v14_*`、`v15_*`、`v22_*` 等 | ComfyUI 生成 | 使用 `anima-base` 系列模型生成；生成物使用请自行核对模型许可证 |
 | `footage/assets/lineart`、`user_imported` | 本项目自制 | 作者手绘/自建生成的原画与线稿，2026-12-12 已与作者逐件确认 |
-| `tools/`、`docs/` | 本项目自制 | 脚本与过程文档 |
+| `tools/`、`docs/`、`skills/` | 本项目自制 | 脚本、过程文档、通用化的 3 个方法论 skill（MIT） |
 
 ## 3. 不包含的内容
 
