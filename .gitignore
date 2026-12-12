@@ -1,0 +1,25 @@
+# 构建与验证的中间产物：不发布
+_work/
+sweep/
+*.log
+*.tmp
+
+# Release 附件（3.17 GB 的两组大序列打包件）：单独上传到 GitHub Release
+_release/
+
+# 3.17 GB 的两组大序列本身不进仓库（见 README「Release 附件」）
+footage/blender_bridge_renders/plan1_cloudbreak_rgba/
+footage/blender_bridge_renders/interlude_231_ext_rgba/
+
+# AE 自动备份与渲染日志（含本机绝对路径，不发布）
+*.aep~
+*.aep.bak
+Auto-Save/
+Adobe After Effects 自动保存/
+*.aep 日志/
+*日志/
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,25 @@
+# 本仓库不使用 Git LFS：排除两组大序列后共约 516 MB，
+# 最大单文件 76.7 MB，低于 GitHub 的 100 MB 硬限制，普通 git 即可。
+#
+# 若以后要改用 LFS（例如再加大素材），执行：
+#   git lfs install
+#   git lfs track "*.png" "*.aep" "*.mp4" "*.wav"
+# 然后再把对应 filter 行写进本文件。
+
+*.md    text eol=lf
+*.jsx   text eol=lf
+*.txt   text eol=lf
+*.json  text eol=lf
+*.aep   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.tif   binary
+*.tiff  binary
+*.exr   binary
+*.psd   binary
+*.mp4   binary
+*.mov   binary
+*.wav   binary
+*.mp3   binary
+*.zip   binary
